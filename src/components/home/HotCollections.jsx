@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 const HotCollections = () => {
   const [collections, setCollections] = useState([]);
@@ -16,6 +19,35 @@ const HotCollections = () => {
 
     fetchCollections();
   }, []);
+
+  const settings = {
+    slidesToShow: 4,
+    slidesToScroll: 1,
+    infinite: true,
+    responsive: [
+      {
+        breakpoint: 1200,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 1
+        }
+      },
+      {
+        breakpoint: 900,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 1
+        }
+      },
+      {
+        breakpoint: 600,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1
+        }
+      }
+    ]
+  };
   
   return (
     <section id="section-collections" className="no-bottom">
@@ -27,8 +59,11 @@ const HotCollections = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
+        </div>
+        {collections.length > 0 && (
+          <Slider {...settings}>
           {collections.map((collection) => (
-            <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={collection.id}>
+            <div className="px-2" key={collection.id}>
               <div className="nft_coll">
                 <div className="nft_wrap">
                   <Link to={`/item-details/${collection.nftId}`}>
@@ -50,7 +85,8 @@ const HotCollections = () => {
               </div>
             </div>
           ))}
-        </div>
+          </Slider>
+        )}
       </div>
     </section>
   );
