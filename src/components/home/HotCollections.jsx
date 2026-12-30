@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import Skeleton from "../UI/Skeleton";
 
 const HotCollections = () => {
   const [collections, setCollections] = useState([]);
@@ -60,8 +61,8 @@ const HotCollections = () => {
             </div>
           </div>
         </div>
-        {collections.length > 0 && (
-          <Slider {...settings}>
+        {collections.length > 0 ? (
+          <Slider {...settings} key="cards">
           {collections.map((collection) => (
             <div className="px-2" key={collection.id}>
               <div className="nft_coll">
@@ -85,6 +86,26 @@ const HotCollections = () => {
               </div>
             </div>
           ))}
+          </Slider>
+        ) : (
+          <Slider {...settings} arrows={false} key="skeletons">
+            {new Array(4).fill(0).map((_, index) => (
+              <div className="px-2" key={index}>
+                <div className="nft_coll">
+                  <div className="nft_wrap">
+                    <Skeleton width="100%" height="200px" />
+                  </div>
+                  <div className="nft_coll_pp">
+                    <Skeleton width="60px" height="60px" borderRadius="50%" />
+                  </div>
+                  <div className="nft_coll_info">
+                    <Skeleton width="100px" height="20px" />
+                    <br />
+            <Skeleton width="60px" height="20px" />
+                  </div>
+                </div>
+              </div>
+            ))}
           </Slider>
         )}
       </div>

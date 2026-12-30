@@ -13,7 +13,36 @@
 
 
 /* Hot Collections carousel arrows */
+#section-collections .slick-prev,
+#section-collections .slick-next {
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+#section-collections .slick-prev {
+  left: -20px;
+}
+
+#section-collections .slick-next {
+  right: -20px;
+}
+
 #section-collections .slick-prev:before,
 #section-collections .slick-next:before {
-  color: #8364e2;
+  color: #333;
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  opacity: 1;
+}
+
+#section-collections .slick-prev:before {
+  content: "‹";
+}
+
+#section-collections .slick-next:before {
+  content: "›";
 }
