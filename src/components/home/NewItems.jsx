@@ -5,6 +5,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import settings from "./carouselSettings";
+import Skeleton from "../UI/Skeleton";
 
 const NewItems = () => {
   const [items, setItems] = useState([]);
@@ -30,8 +31,8 @@ const NewItems = () => {
             </div>
           </div>
         </div>
-        {items.length > 0 && (
-          <Slider {...settings}>
+        {items.length > 0 ? (
+          <Slider {...settings} key="cards">
           {items.map((item) => (
             <div className="px-2" key={item.id}>
               <div className="nft__item">
@@ -88,6 +89,30 @@ const NewItems = () => {
               </div>
             </div>
           ))}
+          </Slider>
+        ) : (
+          <Slider {...settings} arrows={false} key="skeletons">
+            {new Array(4).fill(0).map((_, index) => (
+              <div className="px-2" key={index}>
+                <div className="nft__item">
+                  <div className="author_list_pp">
+                    <Skeleton width="50px" height="50px" borderRadius="50%" />
+                  </div>
+                  <div className="nft__item_wrap">
+                   <Skeleton width="100%" height="280px" borderRadius="8px" />
+                  </div>
+                  <div className="nft__item_info">
+                    <Skeleton width="150px" height="20px" />
+                    <div className="nft__item_price">
+                      <Skeleton width="80px" height="20px" />
+                    </div>
+                    <div className="nft__item_like">
+                      <Skeleton width="30px" height="15px" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
           </Slider>
         )}
       </div>
