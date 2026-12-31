@@ -5,6 +5,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Skeleton from "../UI/Skeleton";
+import settings from "./carouselSettings";
 
 const HotCollections = () => {
   const [collections, setCollections] = useState([]);
@@ -17,38 +18,8 @@ const HotCollections = () => {
       setCollections(data);
     }
     
-
     fetchCollections();
   }, []);
-
-  const settings = {
-    slidesToShow: 4,
-    slidesToScroll: 1,
-    infinite: true,
-    responsive: [
-      {
-        breakpoint: 1200,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 1
-        }
-      },
-      {
-        breakpoint: 900,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 1
-        }
-      },
-      {
-        breakpoint: 600,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1
-        }
-      }
-    ]
-  };
   
   return (
     <section id="section-collections" className="no-bottom">
@@ -72,7 +43,7 @@ const HotCollections = () => {
                   </Link>
                 </div>
                 <div className="nft_coll_pp">
-                  <Link to="/author">
+                  <Link to={`/author/${collection.authorId}`}>
                     <img className="lazy pp-coll" src={collection.authorImage} alt="Collection author" />
                   </Link>
                   <i className="fa fa-check"></i>

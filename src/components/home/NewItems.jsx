@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import settings from "./carouselSettings";
 
 const NewItems = () => {
   const [items, setItems] = useState([]);
@@ -25,8 +29,11 @@ const NewItems = () => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
+        </div>
+        {items.length > 0 && (
+          <Slider {...settings}>
           {items.map((item) => (
-            <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={item.id}>
+            <div className="px-2" key={item.id}>
               <div className="nft__item">
                 <div className="author_list_pp">
                   <Link
@@ -81,7 +88,8 @@ const NewItems = () => {
               </div>
             </div>
           ))}
-        </div>
+          </Slider>
+        )}
       </div>
     </section>
   );

@@ -12,9 +12,11 @@
 @import "./css/styles/coloring.css";
 
 
-/* Hot Collections carousel arrows */
+/* Carousel arrows */
 #section-collections .slick-prev,
-#section-collections .slick-next {
+#section-collections .slick-next,
+#section-items .slick-prev,
+#section-items .slick-next {
   width: 40px;
   height: 40px;
   background: #fff;
@@ -23,26 +25,32 @@
   z-index: 1;
 }
 
-#section-collections .slick-prev {
+#section-collections .slick-prev,
+#section-items .slick-prev {
   left: -20px;
 }
 
-#section-collections .slick-next {
+#section-collections .slick-next,
+#section-items .slick-next {
   right: -20px;
 }
 
 #section-collections .slick-prev:before,
-#section-collections .slick-next:before {
+#section-collections .slick-next:before,
+#section-items .slick-prev:before,
+#section-items .slick-next:before {
   color: #333;
   font-family: Arial, sans-serif;
   font-size: 24px;
   opacity: 1;
 }
 
-#section-collections .slick-prev:before {
+#section-collections .slick-prev:before,
+#section-items .slick-prev:before {
   content: "‹";
 }
 
-#section-collections .slick-next:before {
+#section-collections .slick-next:before,
+#section-items .slick-next:before {
   content: "›";
 }
